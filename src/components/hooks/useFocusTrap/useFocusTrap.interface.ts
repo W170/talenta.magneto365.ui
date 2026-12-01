@@ -7,6 +7,12 @@ import { RefObject } from 'react'
 export interface IFocusTrapEntry {
   id: symbol
   containerRef: RefObject<HTMLElement>
+  /**
+   * `document.body` children that existed when the trap engaged: the page behind
+   * the dialog. Anything appended later (e.g. a third-party drawer opened on top)
+   * is treated as an overlay stacked above, so the trap lets it keep focus.
+   */
+  backgroundElements: Set<Element>
 }
 
 /**
