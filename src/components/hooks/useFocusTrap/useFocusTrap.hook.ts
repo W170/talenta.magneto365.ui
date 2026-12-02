@@ -71,7 +71,7 @@ const containsAcrossShadow = (container: Element, node: Node): boolean => {
   return false
 }
 
-const getPortalHost = (node: HTMLElement | null): Element | null => {
+const getPortalHost = (node: Element | null): Element | null => {
   let current: Element | null = node
   while (current) {
     const parent = getParentAcrossShadow(current)
@@ -79,6 +79,14 @@ const getPortalHost = (node: HTMLElement | null): Element | null => {
     current = parent
   }
   return null
+}
+
+const toElement = (node: Node): Element | null => (node instanceof Element ? node : node.parentElement)
+
+const isInStackedOverlay = (entry: IFocusTrapEntry, container: HTMLElement, target: Node): boolean => {
+  const targetHost = getPortalHost(toElement(target))
+  if (!targetHost || targetHost === getPortalHost(container)) return false
+  return !entry.backgroundElements.has(targetHost)
 }
 
 const releaseGuards = (): void => {
@@ -126,7 +134,12 @@ export const useFocusTrap = ({
     if (isServer || !active) return
 
     const id = Symbol('focus-trap')
-    trapStack.push({ id, containerRef })
+    const entry: IFocusTrapEntry = {
+      id,
+      containerRef,
+      backgroundElements: new Set(Array.from(document.body.children))
+    }
+    trapStack.push(entry)
 
     previouslyFocusedRef.current = getActiveElement() as HTMLElement | null
     applyGuards()
@@ -148,6 +161,15 @@ export const useFocusTrap = ({
 
       const container = containerRef.current
       if (!container) return
+
+      const currentActive = getActiveElement()
+      if (
+        currentActive &&
+        currentActive !== document.body &&
+        !containsAcrossShadow(container, currentActive) &&
+        isInStackedOverlay(entry, container, currentActive)
+      )
+        return
 
       if (event.key === 'Escape') {
         optionsRef.current.onEscape?.()
@@ -188,6 +210,7 @@ export const useFocusTrap = ({
 
       const target = (event.composedPath()[0] ?? event.target) as Node | null
       if (target && !containsAcrossShadow(container, target)) {
+        if (isInStackedOverlay(entry, container, target)) return
         const fallback = getFocusable(container)[0] || container
         fallback.focus()
       }

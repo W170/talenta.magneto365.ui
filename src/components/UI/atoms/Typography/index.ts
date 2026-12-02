@@ -1,3 +1,9 @@
 export { Typography } from './Typography.component'
 export * from './Typography.interface'
-export type { ITypographyLink, TTypographyParagraph, ITypographyText, ITypographyTitle } from './children'
+export type {
+  ITypographyLabel,
+  ITypographyLink,
+  ITypographyText,
+  ITypographyTitle,
+  TTypographyParagraph
+} from './children'

@@ -8,7 +8,7 @@ const meta: Meta<typeof Typography> = {
   parameters: {
     docs: {
       description: {
-        component: 'Atom UI component of Typography. It includes titles, paragraphs, texts and links.'
+        component: 'Atom UI component of Typography. It includes titles, paragraphs, texts, links and labels.'
       }
     }
   }
@@ -149,6 +149,24 @@ export const Link: LinkStory = {
       <Typography.Link underline href="#" target="_blank" rel="noopener noreferrer">
         Link
       </Typography.Link>
+    </React.Fragment>
+  )
+}
+
+type LabelStory = StoryObj<typeof Typography.Label>
+
+export const Label: LabelStory = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Label text element. It`s rendered as a label tag.'
+      }
+    }
+  },
+  render: () => (
+    <React.Fragment>
+      <input type="checkbox" id="example" />
+      <Typography.Label htmlFor="example">Label</Typography.Label>
     </React.Fragment>
   )
 }
