@@ -1,3 +1,4 @@
+export * from './TypographyLabel'
 export * from './TypographyLink'
 export * from './TypographyParagraph'
 export * from './TypographyText'
