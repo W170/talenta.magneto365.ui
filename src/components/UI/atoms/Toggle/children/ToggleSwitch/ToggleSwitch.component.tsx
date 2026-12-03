@@ -1,5 +1,5 @@
-import React, { forwardRef, useCallback } from 'react'
-import { getToggleSwitchDataProps, getToggleSwitchControlProps } from './ToggleSwitch.constant'
+import React, { forwardRef } from 'react'
+import { useToggleSwitch } from './ToggleSwitch.hooks'
 import { IToggleSwitch } from './ToggleSwitch.interface'
 import { classNames } from '@shared/utils/common'
 import styles from './ToggleSwitch.module.scss'
@@ -7,46 +7,17 @@ import styles from './ToggleSwitch.module.scss'
 const cx = classNames.bind(styles)
 
 const BaseComponent = (props: IToggleSwitch, ref: React.ForwardedRef<HTMLInputElement>) => {
-  const { children, className, error, switchClassName, onChange, onClick, readOnly, ...inputProps } = props
-
-  const handleClick = useCallback(
-    (event: React.MouseEvent<HTMLInputElement>) => {
-      if (readOnly) {
-        event.preventDefault()
-      }
-      onClick?.(event)
-    },
-    [onClick, readOnly]
-  )
-
-  const handleChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      if (readOnly) {
-        event.preventDefault()
-        return
-      }
-      onChange?.(event)
-    },
-    [onChange, readOnly]
-  )
+  const { content, inputProps, rootProps, switchClassName } = useToggleSwitch(props, ref)
 
   return (
-    <div {...getToggleSwitchDataProps({ ...props, error })} className={cx('magneto-ui-toggle-switch', className)}>
+    <div {...rootProps}>
       <span className={cx('magneto-ui-toggle-switch__control')}>
-        <input
-          {...inputProps}
-          {...getToggleSwitchControlProps({ ...props, ref, onChange: handleChange, onClick: handleClick })}
-          className={cx('magneto-ui-toggle-switch__input')}
-        />
+        <input {...inputProps} />
         <span className={cx('magneto-ui-toggle-switch__track', switchClassName)} aria-hidden="true">
           <span className={cx('magneto-ui-toggle-switch__track-slider')} />
         </span>
       </span>
-      {children ? (
-        <span className={cx('magneto-ui-toggle-switch__content')}>
-          {typeof children === 'function' ? children({}) : children}
-        </span>
-      ) : null}
+      {content}
     </div>
   )
 }

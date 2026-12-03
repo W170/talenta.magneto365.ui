@@ -1,0 +1,21 @@
+@use '../../../../../../../../shared/stylesheets/tokens' as *;
+
+.magneto-ui-toggle-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-sm;
+  color: $color-grey-900;
+
+  * {
+    color: inherit;
+  }
+
+  &[data-disabled='true'] {
+    cursor: not-allowed;
+    color: $color-grey-600;
+  }
+
+  &[data-readonly='true'] {
+    cursor: not-allowed;
+  }
+}
