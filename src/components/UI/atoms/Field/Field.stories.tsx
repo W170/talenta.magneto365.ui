@@ -71,11 +71,7 @@ export const PrefixAndSuffix: PrefixAndSuffix = {
         autoComplete="off"
         placeholder="Write something"
         prefix={<IconItem icon={Add} />}
-        suffix={
-          <button onMouseDown={(evt) => evt.preventDefault()} onClick={() => console.log('search')}>
-            Search
-          </button>
-        }
+        suffix={<button onClick={() => console.log('search')}>Search</button>}
       />
     </Field>
   )
@@ -169,6 +165,25 @@ const ListMultipleComponent = () => {
 export const ListMultiple: ListWithMultipleSelectionStory = {
   name: 'List with multiple selection',
   render: () => <ListMultipleComponent />
+}
+
+type DateStory = StoryObj<typeof Field.Date>
+
+export const Date: DateStory = {
+  render: () => (
+    <Field>
+      <Field.Label htmlFor="field-date">
+        <Typography.Text weight="normal" size="md-2" color="grey-800">
+          Date
+        </Typography.Text>
+      </Field.Label>
+      <Field.Date
+        id="field-date"
+        defaultValue="2026-12-03"
+        suffix={<button onClick={() => console.log('date')}>Clear</button>}
+      />
+    </Field>
+  )
 }
 
 type AreaStory = StoryObj<typeof Field.Area>

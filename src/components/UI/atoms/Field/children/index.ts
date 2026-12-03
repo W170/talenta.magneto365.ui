@@ -1,4 +1,5 @@
 export * from './FieldArea'
+export * from './FieldDate'
 export * from './FieldInput'
 export * from './FieldLabel'
 export * from './FieldList'
