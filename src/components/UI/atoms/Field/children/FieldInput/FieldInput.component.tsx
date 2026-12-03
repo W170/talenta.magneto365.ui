@@ -62,9 +62,11 @@ const BaseComponent = (
     (evt: React.MouseEvent) => {
       if (evt.defaultPrevented) return
 
-      if (inputRef.current?.contains(evt.target as Node)) {
-        return
-      }
+      const target = evt.target as Node
+
+      if (inputRef.current?.contains(target)) return
+      if (prefixRef.current?.contains(target)) return
+      if (suffixRef.current?.contains(target)) return
 
       if (disabled || readOnly) return
 

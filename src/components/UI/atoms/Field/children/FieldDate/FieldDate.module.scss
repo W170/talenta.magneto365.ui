@@ -1,0 +1,112 @@
+@use '../../../../../../shared/stylesheets/tokens' as *;
+
+.magneto-ui-field-date {
+  margin: 0;
+  padding: $padding-sm 0;
+  min-height: calc($scale-rem-5xl - 2px);
+  width: 100%;
+  min-width: 0;
+  border: none;
+  flex: 1;
+  background-color: transparent;
+  font-family: inherit;
+  font-weight: $weight-normal;
+  font-size: $text-lg;
+  color: $color-grey-900;
+  cursor: pointer;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color-scheme: light;
+
+  &:focus {
+    outline: none;
+  }
+
+  &--placeholder {
+    color: $color-grey-500;
+  }
+
+  &--value {
+    color: $color-grey-900;
+  }
+
+  &::-webkit-date-and-time-value {
+    margin: 0;
+    text-align: left;
+    font-weight: $weight-normal;
+    font-size: $text-lg;
+  }
+
+  &::-webkit-datetime-edit,
+  &::-webkit-datetime-edit-fields-wrapper,
+  &::-webkit-datetime-edit-text,
+  &::-webkit-datetime-edit-month-field,
+  &::-webkit-datetime-edit-day-field,
+  &::-webkit-datetime-edit-year-field {
+    padding: 0;
+    color: inherit;
+    font-weight: $weight-normal;
+    font-size: $text-lg;
+  }
+
+  &::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+}
+
+.magneto-ui-field-date-wrapper {
+  background-color: $color-grey-50;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: $gap-sm;
+  min-height: calc($scale-rem-5xl - 2px);
+  border-radius: $radius-sm;
+  padding-inline: $padding-lg;
+  border: solid 1px $color-grey-200;
+  cursor: pointer;
+  transition: all ease-in-out 0.3s;
+  box-sizing: border-box;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  &:has(.magneto-ui-field-date:invalid) {
+    border-color: $color-red-200;
+    border-width: 1px !important;
+  }
+
+  &--error {
+    border-color: $color-red-200;
+    border-width: 1px !important;
+  }
+
+  &--disabled {
+    color: $color-grey-400;
+    background-color: $color-grey-100;
+    cursor: not-allowed;
+
+    > .magneto-ui-field-date {
+      cursor: not-allowed;
+    }
+  }
+
+  &--readonly {
+    cursor: not-allowed;
+
+    > .magneto-ui-field-date {
+      cursor: not-allowed;
+    }
+  }
+}
+
+.magneto-ui-field-date-prefix,
+.magneto-ui-field-date-suffix {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: $gap-sm;
+}
