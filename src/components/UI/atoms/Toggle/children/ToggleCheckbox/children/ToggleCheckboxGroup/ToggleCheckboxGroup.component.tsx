@@ -3,7 +3,7 @@ import { IToggleCheckboxGroup } from './ToggleCheckboxGroup.interface'
 import { useToggleCheckboxGroup } from './ToggleCheckboxGroup.hooks'
 import { CheckboxContext } from '../../ToggleCheckbox.context'
 
-const BaseComponent = (props: IToggleCheckboxGroup, ref: React.ForwardedRef<HTMLDivElement>) => {
+function BaseComponent<T = string>(props: IToggleCheckboxGroup<T>, ref: React.ForwardedRef<HTMLDivElement>) {
   const { children, contextValue, rootProps } = useToggleCheckboxGroup(props, ref)
 
   return (
@@ -13,9 +13,9 @@ const BaseComponent = (props: IToggleCheckboxGroup, ref: React.ForwardedRef<HTML
   )
 }
 
-const Component = forwardRef<HTMLDivElement, IToggleCheckboxGroup>(BaseComponent)
-
 /**
  * Atom UI child component of Toggle.Checkbox.
  */
-export const ToggleCheckboxGroup = Object.assign(Component, {})
+export const ToggleCheckboxGroup = forwardRef(BaseComponent) as <T = string>(
+  props: IToggleCheckboxGroup<T> & { ref?: React.ForwardedRef<HTMLDivElement> }
+) => React.ReactElement

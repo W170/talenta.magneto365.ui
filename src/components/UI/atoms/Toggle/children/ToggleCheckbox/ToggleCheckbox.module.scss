@@ -78,7 +78,8 @@
     }
   }
 
-  &:has(&__input:checked) {
+  &:has(&__input:checked),
+  &[data-checked='true'] {
     .magneto-ui-toggle-checkbox__box {
       background-color: $color-green-600;
       border-color: $color-green-600;
@@ -96,7 +97,8 @@
     }
   }
 
-  &:has(&__input:indeterminate) {
+  &:has(&__input:indeterminate),
+  &[data-indeterminate='true'] {
     .magneto-ui-toggle-checkbox__box {
       background-color: $color-green-600;
       border-color: $color-green-600;
@@ -134,13 +136,15 @@
       cursor: not-allowed;
     }
 
-    &:has(.magneto-ui-toggle-checkbox__input:checked) {
+    &:has(.magneto-ui-toggle-checkbox__input:checked),
+    &[data-checked='true'] {
       .magneto-ui-toggle-checkbox__box::after {
         border-color: $color-grey-400;
       }
     }
 
-    &:has(.magneto-ui-toggle-checkbox__input:indeterminate) {
+    &:has(.magneto-ui-toggle-checkbox__input:indeterminate),
+    &[data-indeterminate='true'] {
       .magneto-ui-toggle-checkbox__box::after {
         background-color: $color-grey-400;
       }
@@ -161,22 +165,26 @@
     }
   }
 
-  &[data-error='true']:not([data-disabled='true']):not(:has(.magneto-ui-toggle-checkbox__input:disabled)):has(.magneto-ui-toggle-checkbox__input:checked),
-  &[data-error='true']:not([data-disabled='true']):not(:has(.magneto-ui-toggle-checkbox__input:disabled)):has(.magneto-ui-toggle-checkbox__input:indeterminate) {
+  &[data-error='true']:not([data-disabled='true']):not(:has(&__input:disabled)):has(&__input:checked),
+  &[data-error='true']:not([data-disabled='true']):not(:has(&__input:disabled)):has(&__input:indeterminate),
+  &[data-error='true'][data-checked='true']:not([data-disabled='true']):not(:has(&__input:disabled)),
+  &[data-error='true'][data-indeterminate='true']:not([data-disabled='true']):not(:has(&__input:disabled)) {
     .magneto-ui-toggle-checkbox__box {
       background-color: $color-red-200;
       border-color: $color-red-200;
     }
   }
 
-  &--3xl:has(.magneto-ui-toggle-checkbox__input:checked) {
+  &--3xl:has(.magneto-ui-toggle-checkbox__input:checked),
+  &--3xl[data-checked='true'] {
     .magneto-ui-toggle-checkbox__box::after {
       // Same 20px (xl) check geometry, scaled to the 28px box (28/20)
       transform: translate(-50%, -50%) rotate(45deg) scale(1.4);
     }
   }
 
-  &--3xl:has(.magneto-ui-toggle-checkbox__input:indeterminate) {
+  &--3xl:has(.magneto-ui-toggle-checkbox__input:indeterminate),
+  &--3xl[data-indeterminate='true'] {
     .magneto-ui-toggle-checkbox__box::after {
       transform: translate(-50%, -50%) scale(1.4);
     }
