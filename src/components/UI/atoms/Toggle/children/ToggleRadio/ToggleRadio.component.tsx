@@ -3,7 +3,7 @@ import { useToggleRadio } from './ToggleRadio.hooks'
 import { IToggleRadio } from './ToggleRadio.interface'
 import { classNames } from '@shared/utils/common'
 import styles from './ToggleRadio.module.scss'
-import { Group } from './children'
+import { ToggleRadioGroup } from './children'
 
 const cx = classNames.bind(styles)
 
@@ -26,4 +26,4 @@ const Component = forwardRef<HTMLInputElement, IToggleRadio>(BaseComponent)
 /**
  * Atom UI child component of Toggle.
  */
-export const ToggleRadio = Object.assign(Component, { Group })
+export const ToggleRadio = Object.assign(Component, { Group: ToggleRadioGroup })
