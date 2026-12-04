@@ -69,13 +69,13 @@
     &-slider {
       position: absolute;
       top: 50%;
-      left: calc(1px / $scale-px-base) * 1rem;
+      left: calc(2px / $scale-px-base) * 1rem;
       transform: translateY(-50%);
       display: flex;
       aspect-ratio: 1 / 1;
       border-radius: $radius-full;
       background-color: $color-grey-50;
-      transition: transform 0.3s ease-in-out;
+      transition: left 0.3s ease-in-out, transform 0.3s ease-in-out;
     }
   }
 
@@ -100,7 +100,8 @@
     }
 
     .magneto-ui-toggle-switch__track-slider {
-      transform: translateY(-50%) translateX(calc(100% - calc(4px / $scale-px-base) * 1rem));
+      left: calc(100% - calc(2px / $scale-px-base) * 1rem);
+      transform: translateY(-50%) translateX(-100%);
     }
   }
 
@@ -120,8 +121,10 @@
       cursor: not-allowed;
     }
 
-    .magneto-ui-toggle-switch__content {
+    .magneto-ui-toggle-switch__content,
+    .magneto-ui-toggle-switch__content * {
       color: $color-grey-600;
+      cursor: not-allowed;
     }
 
     &:not(:has(.magneto-ui-toggle-switch__input:checked)) {
@@ -136,12 +139,8 @@
   }
 
   &[data-readonly='true'] {
-    cursor: not-allowed;
-
-    .magneto-ui-toggle-switch__input {
-      cursor: not-allowed;
-    }
-
+    .magneto-ui-toggle-switch__control,
+    .magneto-ui-toggle-switch__input,
     .magneto-ui-toggle-switch__track {
       cursor: not-allowed;
     }

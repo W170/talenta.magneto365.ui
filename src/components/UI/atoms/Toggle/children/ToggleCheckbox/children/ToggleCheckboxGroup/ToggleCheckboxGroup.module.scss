@@ -1,0 +1,18 @@
+@use '../../../../../../../../shared/stylesheets/tokens' as *;
+
+.magneto-ui-toggle-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-sm;
+  color: $color-grey-900;
+
+  * {
+    color: inherit;
+  }
+
+  &[data-disabled='true'],
+  &[data-disabled='true'] * {
+    cursor: not-allowed;
+    color: $color-grey-600;
+  }
+}

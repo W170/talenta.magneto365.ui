@@ -128,8 +128,10 @@
       cursor: not-allowed;
     }
 
-    .magneto-ui-toggle-checkbox__content {
+    .magneto-ui-toggle-checkbox__content,
+    .magneto-ui-toggle-checkbox__content * {
       color: $color-grey-600;
+      cursor: not-allowed;
     }
 
     &:has(.magneto-ui-toggle-checkbox__input:checked) {
@@ -146,12 +148,8 @@
   }
 
   &[data-readonly='true'] {
-    cursor: not-allowed;
-
-    .magneto-ui-toggle-checkbox__input {
-      cursor: not-allowed;
-    }
-
+    .magneto-ui-toggle-checkbox__control,
+    .magneto-ui-toggle-checkbox__input,
     .magneto-ui-toggle-checkbox__box {
       cursor: not-allowed;
     }

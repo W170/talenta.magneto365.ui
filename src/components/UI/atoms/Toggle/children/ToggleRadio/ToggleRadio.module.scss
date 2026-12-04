@@ -117,18 +117,16 @@
       }
     }
 
-    .magneto-ui-toggle-radio__content {
+    .magneto-ui-toggle-radio__content,
+    .magneto-ui-toggle-radio__content * {
       color: $color-grey-600;
+      cursor: not-allowed;
     }
   }
 
   &[data-readonly='true'] {
-    cursor: not-allowed;
-
-    .magneto-ui-toggle-radio__input {
-      cursor: not-allowed;
-    }
-
+    .magneto-ui-toggle-radio__control,
+    .magneto-ui-toggle-radio__input,
     .magneto-ui-toggle-radio__indicator {
       cursor: not-allowed;
     }

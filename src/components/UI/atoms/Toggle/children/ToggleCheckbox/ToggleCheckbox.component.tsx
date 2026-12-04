@@ -3,6 +3,7 @@ import { useToggleCheckbox } from './ToggleCheckbox.hooks'
 import { IToggleCheckbox } from './ToggleCheckbox.interface'
 import { classNames } from '@shared/utils/common'
 import styles from './ToggleCheckbox.module.scss'
+import { Group } from './children'
 
 const cx = classNames.bind(styles)
 
@@ -25,4 +26,4 @@ const Component = forwardRef<HTMLInputElement, IToggleCheckbox>(BaseComponent)
 /**
  * Atom UI child component of Toggle.
  */
-export const ToggleCheckbox = Object.assign(Component, {})
+export const ToggleCheckbox = Object.assign(Component, { Group })
