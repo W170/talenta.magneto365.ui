@@ -10,12 +10,9 @@
     color: inherit;
   }
 
-  &[data-disabled='true'] {
+  &[data-disabled='true'],
+  &[data-disabled='true'] * {
     cursor: not-allowed;
     color: $color-grey-600;
-  }
-
-  &[data-readonly='true'] {
-    cursor: not-allowed;
   }
 }

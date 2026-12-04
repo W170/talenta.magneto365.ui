@@ -325,6 +325,72 @@ export const CheckboxIndeterminate: CheckboxStory = {
   render: () => <CheckboxIndeterminateComponent />
 }
 
+export const CheckboxGroup: CheckboxStory = {
+  name: 'Checkbox group',
+  render: function CheckboxGroupStory() {
+    const [value, setValue] = useState<(string | number | boolean)[]>(['a', 'c'])
+
+    return (
+      <Container gap={24}>
+        <Container>
+          <Typography.Text id="benefits-uncontrolled-label" size="lg" weight="semi-bold">
+            Uncontrolled benefits
+          </Typography.Text>
+          <Toggle.Checkbox.Group
+            name="benefits-uncontrolled"
+            defaultValue={['a']}
+            aria-labelledby="benefits-uncontrolled-label"
+          >
+            <Toggle.Checkbox id="checkbox-group-uncontrolled-a" value="a">
+              <Typography.Label htmlFor="checkbox-group-uncontrolled-a" size="lg" weight="normal">
+                Health
+              </Typography.Label>
+            </Toggle.Checkbox>
+            <Toggle.Checkbox id="checkbox-group-uncontrolled-b" value="b">
+              <Typography.Label htmlFor="checkbox-group-uncontrolled-b" size="lg" weight="normal">
+                Food
+              </Typography.Label>
+            </Toggle.Checkbox>
+            <Toggle.Checkbox id="checkbox-group-uncontrolled-c" value="c">
+              <Typography.Label htmlFor="checkbox-group-uncontrolled-c" size="lg" weight="normal">
+                Transport
+              </Typography.Label>
+            </Toggle.Checkbox>
+          </Toggle.Checkbox.Group>
+        </Container>
+
+        <Container>
+          <Typography.Text id="benefits-controlled-label" size="lg" weight="semi-bold">
+            Controlled benefits ({value.join(', ') || 'none'})
+          </Typography.Text>
+          <Toggle.Checkbox.Group
+            name="benefits-controlled"
+            value={value}
+            onChange={setValue}
+            aria-labelledby="benefits-controlled-label"
+          >
+            <Toggle.Checkbox id="checkbox-group-controlled-a" value="a">
+              <Typography.Label htmlFor="checkbox-group-controlled-a" size="lg" weight="normal">
+                Health
+              </Typography.Label>
+            </Toggle.Checkbox>
+            <Toggle.Checkbox id="checkbox-group-controlled-b" value="b">
+              <Typography.Label htmlFor="checkbox-group-controlled-b" size="lg" weight="normal">
+                Food
+              </Typography.Label>
+            </Toggle.Checkbox>
+            <Toggle.Checkbox id="checkbox-group-controlled-c" value="c">
+              <Typography.Label htmlFor="checkbox-group-controlled-c" size="lg" weight="normal">
+                Transport
+              </Typography.Label>
+            </Toggle.Checkbox>
+          </Toggle.Checkbox.Group>
+        </Container>
+      </Container>
+    )
+  }
+}
+
 type RadioStory = StoryObj<typeof Toggle.Radio>
 
 export const Radio: RadioStory = {
