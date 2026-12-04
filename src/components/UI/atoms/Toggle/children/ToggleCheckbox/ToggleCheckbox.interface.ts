@@ -41,7 +41,7 @@ export interface IToggleCheckboxContext {
   name?: string
   onChange?: (value: TToggleCheckboxValue, checked: boolean, event: React.ChangeEvent<HTMLInputElement>) => void
   readOnly?: boolean
-  value?: TToggleCheckboxValue[]
+  value?: unknown[]
 }
 
 export type TToggleCheckboxDataProps = {

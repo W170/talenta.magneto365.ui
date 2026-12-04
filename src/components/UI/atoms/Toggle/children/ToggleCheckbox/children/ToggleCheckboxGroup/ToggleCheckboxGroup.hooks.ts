@@ -7,7 +7,10 @@ import styles from './ToggleCheckboxGroup.module.scss'
 
 const cx = classNames.bind(styles)
 
-export function useToggleCheckboxGroup(props: IToggleCheckboxGroup, ref: React.ForwardedRef<HTMLDivElement>) {
+export function useToggleCheckboxGroup<T = string>(
+  props: IToggleCheckboxGroup<T>,
+  ref: React.ForwardedRef<HTMLDivElement>
+) {
   const {
     children,
     className,
@@ -20,20 +23,24 @@ export function useToggleCheckboxGroup(props: IToggleCheckboxGroup, ref: React.F
     ...groupProps
   } = props
 
-  const [uncontrolledValue, setUncontrolledValue] = useState<TToggleCheckboxValue[]>(defaultValue ?? [])
+  const [uncontrolledValue, setUncontrolledValue] = useState<T[]>(() => defaultValue ?? [])
 
   const isControlled = controlledValue !== undefined
-  const value = isControlled ? controlledValue : uncontrolledValue
+  const value = useMemo(
+    () => (isControlled ? controlledValue : uncontrolledValue) ?? [],
+    [controlledValue, isControlled, uncontrolledValue]
+  )
 
   const handleChange = useCallback(
     (optionValue: TToggleCheckboxValue, checked: boolean, event: React.ChangeEvent<HTMLInputElement>) => {
       if (readOnly) return
 
+      const typedOption = optionValue as T
       const nextValue = checked
-        ? value.includes(optionValue)
+        ? value.includes(typedOption)
           ? value
-          : [...value, optionValue]
-        : value.filter((item) => item !== optionValue)
+          : [...value, typedOption]
+        : value.filter((item) => item !== typedOption)
 
       if (!isControlled) {
         setUncontrolledValue(nextValue)

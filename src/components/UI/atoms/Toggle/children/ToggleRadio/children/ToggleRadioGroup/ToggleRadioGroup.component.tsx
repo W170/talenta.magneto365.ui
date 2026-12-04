@@ -3,7 +3,7 @@ import { IToggleRadioGroup } from './ToggleRadioGroup.interface'
 import { useToggleRadioGroup } from './ToggleRadioGroup.hooks'
 import { RadioContext } from '../../ToggleRadio.context'
 
-const BaseComponent = (props: IToggleRadioGroup, ref: React.ForwardedRef<HTMLDivElement>) => {
+function BaseComponent<T = string>(props: IToggleRadioGroup<T>, ref: React.ForwardedRef<HTMLDivElement>) {
   const { children, contextValue, rootProps } = useToggleRadioGroup(props, ref)
 
   return (
@@ -13,9 +13,9 @@ const BaseComponent = (props: IToggleRadioGroup, ref: React.ForwardedRef<HTMLDiv
   )
 }
 
-const Component = forwardRef<HTMLDivElement, IToggleRadioGroup>(BaseComponent)
-
 /**
  * Atom UI child component of Toggle.Radio.
  */
-export const ToggleRadioGroup = Object.assign(Component, {})
+export const ToggleRadioGroup = forwardRef(BaseComponent) as <T = string>(
+  props: IToggleRadioGroup<T> & { ref?: React.ForwardedRef<HTMLDivElement> }
+) => React.ReactElement

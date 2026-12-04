@@ -89,7 +89,8 @@
     }
   }
 
-  &:has(&__input:checked) {
+  &:has(&__input:checked),
+  &[data-checked='true'] {
     .magneto-ui-toggle-radio__indicator {
       border-color: $color-green-600;
 
@@ -138,7 +139,8 @@
     }
   }
 
-  &[data-error='true']:not([data-disabled='true']):not(:has(.magneto-ui-toggle-radio__input:disabled)):has(.magneto-ui-toggle-radio__input:checked) {
+  &[data-error='true']:not([data-disabled='true']):not(:has(&__input:disabled)):has(&__input:checked),
+  &[data-error='true'][data-checked='true']:not([data-disabled='true']):not(:has(&__input:disabled)) {
     .magneto-ui-toggle-radio__indicator {
       border-color: $color-red-200;
 

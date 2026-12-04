@@ -7,7 +7,7 @@ import styles from './ToggleRadioGroup.module.scss'
 
 const cx = classNames.bind(styles)
 
-export function useToggleRadioGroup(props: IToggleRadioGroup, ref: React.ForwardedRef<HTMLDivElement>) {
+export function useToggleRadioGroup<T = string>(props: IToggleRadioGroup<T>, ref: React.ForwardedRef<HTMLDivElement>) {
   const {
     children,
     className,
@@ -20,7 +20,7 @@ export function useToggleRadioGroup(props: IToggleRadioGroup, ref: React.Forward
     ...groupProps
   } = props
 
-  const [uncontrolledValue, setUncontrolledValue] = useState<TToggleRadioValue | undefined>(defaultValue)
+  const [uncontrolledValue, setUncontrolledValue] = useState<T | undefined>(defaultValue)
 
   const isControlled = controlledValue !== undefined
   const value = isControlled ? controlledValue : uncontrolledValue
@@ -37,10 +37,12 @@ export function useToggleRadioGroup(props: IToggleRadioGroup, ref: React.Forward
     (nextValue: TToggleRadioValue, event: React.ChangeEvent<HTMLInputElement>) => {
       if (readOnly) return
 
+      const typedValue = nextValue as T
+
       if (!isControlled) {
-        setUncontrolledValue(nextValue)
+        setUncontrolledValue(typedValue)
       }
-      onChange?.(nextValue, event)
+      onChange?.(typedValue, event)
     },
     [isControlled, onChange, readOnly]
   )

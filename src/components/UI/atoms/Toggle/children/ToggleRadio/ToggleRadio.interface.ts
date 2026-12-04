@@ -36,7 +36,7 @@ export interface IToggleRadioContext {
   name?: string
   onChange?: (value: TToggleRadioValue, event: React.ChangeEvent<HTMLInputElement>) => void
   readOnly?: boolean
-  value?: TToggleRadioValue
+  value?: unknown
 }
 
 export type TToggleRadioDataProps = {

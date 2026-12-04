@@ -1,8 +1,7 @@
-import { TToggleRadioValue } from '../../ToggleRadio.interface'
-
 export type OmitedToggleRadioGroupProps = 'onChange' | 'defaultValue'
 
-export interface IToggleRadioGroup extends Omit<React.HTMLAttributes<HTMLDivElement>, OmitedToggleRadioGroupProps> {
+export interface IToggleRadioGroup<T = string>
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, OmitedToggleRadioGroupProps> {
   /**
    * Disable all radios inside the group.
    */
@@ -10,7 +9,7 @@ export interface IToggleRadioGroup extends Omit<React.HTMLAttributes<HTMLDivElem
   /**
    * Initial selected value for uncontrolled usage.
    */
-  defaultValue?: TToggleRadioValue
+  defaultValue?: T
   /**
    * Shared name attribute for all radio inputs in the group.
    * Provide this when native form grouping or keyboard radio behavior is
@@ -20,15 +19,16 @@ export interface IToggleRadioGroup extends Omit<React.HTMLAttributes<HTMLDivElem
   /**
    * Callback fired when the selected value changes.
    */
-  onChange?: (value: TToggleRadioValue, event: React.ChangeEvent<HTMLInputElement>) => void
+  onChange?: (value: T, event: React.ChangeEvent<HTMLInputElement>) => void
   /**
    * Prevent changing the selected value for all radios inside the group.
    */
   readOnly?: boolean
   /**
-   * Controlled selected value.
+   * Selected value. `undefined` keeps the group uncontrolled;
+   * when a value is set it becomes controlled.
    */
-  value?: TToggleRadioValue
+  value?: T
 }
 
 export type TToggleRadioGroupDataProps = {
