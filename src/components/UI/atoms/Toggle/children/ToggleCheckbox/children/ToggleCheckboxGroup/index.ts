@@ -1,2 +1,2 @@
-export { ToggleCheckboxGroup as Group } from './ToggleCheckboxGroup.component'
+export { ToggleCheckboxGroup } from './ToggleCheckboxGroup.component'
 export * from './ToggleCheckboxGroup.interface'
