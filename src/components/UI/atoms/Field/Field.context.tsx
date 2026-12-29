@@ -14,13 +14,25 @@ export const FieldProvider = ({ children, className, fieldRef, ...props }: IFiel
   const [isFocused, setIsFocused] = useState<boolean>(false)
   const [hasList, setHasList] = useState<boolean>(false)
   const wrapperRef = useRef<HTMLDivElement>(null)
+  const suppressFocusOpenRef = useRef(false)
 
   const isMobile = useMediaQuery(false, { [breakpoint || 'sm']: true })
 
   const isDesktop = useMemo(() => !isMobile, [isMobile])
 
   const onFocus = useCallback(() => {
+    // Closing the mobile drawer returns focus to the field input. That restore
+    // must not open the list again.
+    if (suppressFocusOpenRef.current) return
     setIsFocused(true)
+  }, [])
+
+  const closeList = useCallback(() => {
+    suppressFocusOpenRef.current = true
+    setIsFocused(false)
+    window.setTimeout(() => {
+      suppressFocusOpenRef.current = false
+    }, 600)
   }, [])
 
   const onBlur = useCallback(
@@ -48,6 +60,7 @@ export const FieldProvider = ({ children, className, fieldRef, ...props }: IFiel
         wrapperRef,
         onBlur,
         onFocus,
+        closeList,
         setBreakpoint,
         setHasError,
         setHasList,

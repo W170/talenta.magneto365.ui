@@ -51,11 +51,15 @@ const BaseComponent = (
 
   const handleLocalOnFocus = useCallback(
     (evt: React.FocusEvent<HTMLInputElement>) => {
-      // The outer field blurs on mobile so the list drawer can open without
-      // keeping the keyboard on the page input. The search input rendered
-      // inside the list must keep focus so the user can type and close.
-      if (isMobile && !preserveFocus && hasList && !listContext?.isInsideList) evt.target.blur()
       if (hasList) handleOnFocus(evt)
+      // The outer field blurs on mobile so the list drawer can open without
+      // keeping the keyboard on the page input. App focus handlers such as
+      // select() refocus a blurred input, which fires focus again and overflows
+      // the stack. The search input inside the list keeps focus so the user can type.
+      if (isMobile && !preserveFocus && hasList && !listContext?.isInsideList) {
+        evt.target.blur()
+        return
+      }
       controlledOnFocus?.(evt)
     },
     [controlledOnFocus, hasList, handleOnFocus, isMobile, listContext?.isInsideList, preserveFocus]

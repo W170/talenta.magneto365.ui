@@ -20,6 +20,7 @@ export interface IFieldContext {
   wrapperRef: React.RefObject<HTMLDivElement>
   onBlur: <T>(evt?: React.FocusEvent<T>, ref?: React.RefObject<T> | React.ForwardedRef<T>) => void
   onFocus: <T>(evt: React.FocusEvent<T>) => void
+  closeList: () => void
   setBreakpoint: React.Dispatch<React.SetStateAction<TFieldScreenSizes | null>>
   setHasError: React.Dispatch<React.SetStateAction<boolean | undefined>>
   setHasList: React.Dispatch<React.SetStateAction<boolean>>
