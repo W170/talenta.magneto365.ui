@@ -7,7 +7,7 @@ import { classNames } from '@shared/utils/common'
 const cx = classNames.bind(styles)
 
 const BaseComponent: React.FC = ({ children }) => {
-  const { isFocused, isMobile, setIsFocused } = useFieldContext()
+  const { isFocused, isMobile, closeList } = useFieldContext()
 
   const Container = useMemo(() => (isMobile ? (MobileDrawer as React.ExoticComponent) : React.Fragment), [isMobile])
 
@@ -15,11 +15,11 @@ const BaseComponent: React.FC = ({ children }) => {
     () =>
       isMobile && {
         isOpen: isFocused,
-        onClose: () => setIsFocused(false),
+        onClose: closeList,
         className: cx('magneto-ui-field-list-responsive'),
         modalClassName: cx('magneto-ui-field-list-responsive')
       },
-    [isFocused, isMobile, setIsFocused]
+    [closeList, isFocused, isMobile]
   )
 
   return <Container {...mobileProps}>{children}</Container>
