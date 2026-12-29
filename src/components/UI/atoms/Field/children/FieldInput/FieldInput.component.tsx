@@ -51,11 +51,14 @@ const BaseComponent = (
 
   const handleLocalOnFocus = useCallback(
     (evt: React.FocusEvent<HTMLInputElement>) => {
-      if (isMobile && !preserveFocus && hasList) evt.target.blur()
+      // The outer field blurs on mobile so the list drawer can open without
+      // keeping the keyboard on the page input. The search input rendered
+      // inside the list must keep focus so the user can type and close.
+      if (isMobile && !preserveFocus && hasList && !listContext?.isInsideList) evt.target.blur()
       if (hasList) handleOnFocus(evt)
       controlledOnFocus?.(evt)
     },
-    [controlledOnFocus, hasList, handleOnFocus, isMobile, preserveFocus]
+    [controlledOnFocus, hasList, handleOnFocus, isMobile, listContext?.isInsideList, preserveFocus]
   )
 
   const handleOnWrapperMouseDown = useCallback(

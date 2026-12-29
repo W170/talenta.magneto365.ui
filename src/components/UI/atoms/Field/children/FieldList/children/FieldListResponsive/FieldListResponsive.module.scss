@@ -1,18 +1,32 @@
 @use '../../../../../../../../shared/stylesheets/tokens' as *;
 
 .magneto-ui-field-list-responsive {
-  max-height: calc(100vh - 60px);
-  height: calc(100vh - 60px) !important;
+  box-sizing: border-box;
+  // The drawer close control sits 50px above the sheet. A nearly full-height
+  // list leaves that control outside the viewport, so the list cannot be closed.
+  max-height: calc(100vh - 72px);
+  height: calc(100vh - 72px) !important;
   display: flex;
   flex-direction: column;
-  @supports (max-height: calc(100dvh - 60px)) {
-    max-height: calc(100dvh - 60px);
+  // MobileDrawer sets padding: 20px on the sheet, so the top inset must win.
+  padding: 4rem 20px 20px !important;
+  @supports (max-height: calc(100dvh - 72px)) {
+    max-height: calc(100dvh - 72px);
   }
-  @supports (height: calc(100dvh - 60px)) {
-    height: calc(100dvh - 60px) !important;
+  @supports (height: calc(100dvh - 72px)) {
+    height: calc(100dvh - 72px) !important;
   }
+
+  button[data-name='close-drawer'] {
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 2;
+  }
+
   > div {
     display: flex;
+    flex: 1;
+    min-height: 0;
     max-height: unset !important;
     padding: 0 !important;
     > * {
